@@ -4,9 +4,11 @@ const isLocalhost =
   typeof window !== 'undefined' &&
   ['localhost', '127.0.0.1'].includes(window.location.hostname);
 
+export const RENDER_API_URL = 'https://rxassure-ss.onrender.com';
+
 export const API_BASE_URL = (
   import.meta.env.VITE_API_BASE_URL ||
-  (isLocalhost ? 'http://localhost:5000' : 'https://api.rxassure.store')
+  (isLocalhost ? 'http://localhost:5000' : RENDER_API_URL)
 ).replace(/\/+$/, '');
 
 export const USE_MOCK_API = import.meta.env.VITE_USE_MOCK_API === 'true';
@@ -589,6 +591,24 @@ export const MOCK_STORES = {
   },
 };
 
+async function fetchPublicJson(path, { signal } = {}) {
+  const init = {
+    method: 'GET',
+    headers: { Accept: 'application/json' },
+    signal,
+  };
+
+  try {
+    return await fetch(`${API_BASE_URL}${path}`, init);
+  } catch (networkErr) {
+    if (networkErr.name === 'AbortError') throw networkErr;
+    if (API_BASE_URL === 'https://api.rxassure.store') {
+      return fetch(`${RENDER_API_URL}${path}`, init);
+    }
+    throw networkErr;
+  }
+}
+
 /**
  * Fetch public directory of active UPFSDA pharmacies.
  */
@@ -597,12 +617,7 @@ export async function fetchPublicStores({ signal } = {}) {
     return Object.values(MOCK_STORES).map(sanitizeStoreForCompliance);
   }
 
-  const endpoint = `${API_BASE_URL}/api/public/stores`;
-  const response = await fetch(endpoint, {
-    method: 'GET',
-    headers: { Accept: 'application/json' },
-    signal,
-  });
+  const response = await fetchPublicJson('/api/public/stores', { signal });
 
   if (!response.ok) {
     throw new Error(`Failed to fetch pharmacy directory (${response.status})`);
@@ -632,15 +647,12 @@ export async function fetchStoreData(city, storeSlug, { signal } = {}) {
     return sanitizeStoreForCompliance(match);
   }
 
-  const endpoint = `${API_BASE_URL}/api/public/stores/${encodeURIComponent(
-    normalizedCity
-  )}/${encodeURIComponent(normalizedSlug)}`;
-
-  const response = await fetch(endpoint, {
-    method: 'GET',
-    headers: { Accept: 'application/json' },
-    signal,
-  });
+  const response = await fetchPublicJson(
+    `/api/public/stores/${encodeURIComponent(normalizedCity)}/${encodeURIComponent(
+      normalizedSlug
+    )}`,
+    { signal }
+  );
 
   if (!response.ok) {
     const error = new Error(
