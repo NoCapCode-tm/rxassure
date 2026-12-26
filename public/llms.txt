@@ -20,5 +20,5 @@
 - `[data-entity="legal-disclaimer"]`: UPFSDA Circular FSDA/OC/2026-27/3208 statutory notice
 
 ## Sample Verified Storefronts
-- [Sharma Medical & Surgical Store (Retail, Sanjay Place, Agra)](https://up.rxassure.store/agra/sharma-medical-sanjay-place)
-- [Dayalbagh Multi-Specialty Hospital Pharmacy (Hospital, Dayalbagh, Agra)](https://up.rxassure.store/agra/dayalbagh-hospital-pharmacy)
+- [Sharma Medical & Surgical Store (Retail, Sanjay Place, Agra)](https://up.rxassure.store/agra/demo-sharma-medical)
+- [Agra Multi-Specialty Hospital Pharmacy (Hospital, Delhi Gate, Agra)](https://up.rxassure.store/agra/demo-agra-hospital)

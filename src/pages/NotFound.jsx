@@ -70,7 +70,7 @@ export default function NotFound({ city, storeSlug }) {
               <span>Portal Directory</span>
             </Link>
             <Link
-              to="/agra/sharma-medical-sanjay-place"
+              to="/agra/demo-sharma-medical"
               className="w-full sm:w-auto inline-flex items-center justify-center rounded-xl px-5 py-2.5 text-sm font-semibold border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-main)] hover:bg-[var(--primary-soft)] transition-colors"
             >
               View Sample Store

@@ -1,10 +1,15 @@
 import { sanitizeStoreForCompliance } from '../utils/formatters';
 
-export const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL || 'https://api.rxassure.store';
+const isLocalhost =
+  typeof window !== 'undefined' &&
+  ['localhost', '127.0.0.1'].includes(window.location.hostname);
 
-export const USE_MOCK_API =
-  import.meta.env.VITE_USE_MOCK_API === 'false' ? false : true;
+export const API_BASE_URL = (
+  import.meta.env.VITE_API_BASE_URL ||
+  (isLocalhost ? 'http://localhost:5000' : 'https://api.rxassure.store')
+).replace(/\/+$/, '');
+
+export const USE_MOCK_API = import.meta.env.VITE_USE_MOCK_API === 'true';
 
 export const UPFSDA_CIRCULAR_ID = 'FSDA/OC/2026-27/3208';
 
@@ -94,16 +99,16 @@ export const VALID_TEMPLATES = [
 ];
 
 export const MOCK_STORES = {
-  'agra/sharma-medical-sanjay-place': {
+  'agra/demo-sharma-medical': {
     storeId: 'rx-up-agr-001',
     storeName: 'Sharma Medical & Surgical Store',
     storeType: 'retail',
     templateId: 'classic-medical',
-    colorTheme: 'sapphire-pharmacy',
+    colorTheme: 'clinical-emerald',
     city: 'Agra',
     citySlug: 'agra',
     locality: 'Sanjay Place',
-    storeSlug: 'sharma-medical-sanjay-place',
+    storeSlug: 'demo-sharma-medical',
     postalCode: '282002',
     address:
       'Shop No. G-14, Block 42, Sanjay Place Commercial Complex, Agra, Uttar Pradesh 282002',
@@ -329,16 +334,16 @@ export const MOCK_STORES = {
       },
     ],
   },
-  'agra/dayalbagh-hospital-pharmacy': {
+  'agra/demo-agra-hospital': {
     storeId: 'rx-up-agr-002',
-    storeName: 'Dayalbagh Multi-Specialty Hospital Pharmacy',
+    storeName: 'Agra Multi-Specialty Hospital Pharmacy',
     storeType: 'hospital',
     templateId: 'hospital-clinical',
     colorTheme: 'trust-navy',
     city: 'Agra',
     citySlug: 'agra',
-    locality: 'Dayalbagh',
-    storeSlug: 'dayalbagh-hospital-pharmacy',
+    locality: 'Delhi Gate',
+    storeSlug: 'demo-agra-hospital',
     postalCode: '282005',
     address:
       'Ground Floor, Clinical Block-A, 100 Feet Road, Dayalbagh, Agra, Uttar Pradesh 282005',
@@ -585,8 +590,32 @@ export const MOCK_STORES = {
 };
 
 /**
+ * Fetch public directory of active UPFSDA pharmacies.
+ */
+export async function fetchPublicStores({ signal } = {}) {
+  if (USE_MOCK_API) {
+    return Object.values(MOCK_STORES).map(sanitizeStoreForCompliance);
+  }
+
+  const endpoint = `${API_BASE_URL}/api/public/stores`;
+  const response = await fetch(endpoint, {
+    method: 'GET',
+    headers: { Accept: 'application/json' },
+    signal,
+  });
+
+  if (!response.ok) {
+    throw new Error(`Failed to fetch pharmacy directory (${response.status})`);
+  }
+
+  const data = await response.json();
+  const rawList = Array.isArray(data) ? data : data.stores || [];
+  return rawList.map(sanitizeStoreForCompliance);
+}
+
+/**
  * Fetch pharmacy profile and weekly medicine stock by city & storeSlug.
- * Uses MOCK_STORES immediately when USE_MOCK_API is enabled, otherwise calls backend API.
+ * Uses MOCK_STORES only when VITE_USE_MOCK_API=true, otherwise calls backend API.
  */
 export async function fetchStoreData(city, storeSlug, { signal } = {}) {
   const normalizedCity = String(city || '').trim().toLowerCase();
@@ -603,7 +632,7 @@ export async function fetchStoreData(city, storeSlug, { signal } = {}) {
     return sanitizeStoreForCompliance(match);
   }
 
-  const endpoint = `${API_BASE_URL}/api/stores/${encodeURIComponent(
+  const endpoint = `${API_BASE_URL}/api/public/stores/${encodeURIComponent(
     normalizedCity
   )}/${encodeURIComponent(normalizedSlug)}`;
 
@@ -624,5 +653,8 @@ export async function fetchStoreData(city, storeSlug, { signal } = {}) {
   }
 
   const data = await response.json();
-  return sanitizeStoreForCompliance(data);
+  const rawStore = data?.store
+    ? { ...data.store, stock: data.stock ?? data.store.stock ?? [] }
+    : data;
+  return sanitizeStoreForCompliance(rawStore);
 }
