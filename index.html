@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RxAssure — UPFSDA Pharmacy Licence &amp; Stock Disclosure Portal</title>
+    <meta
+      name="description"
+      content="Public Transparency Portal under UPFSDA Circular FSDA/OC/2026-27/3208. Verify licensed pharmacies, registered UPPC pharmacists, and weekly disclosed medicine stock across Uttar Pradesh."
+    />
+    <meta name="theme-color" content="#059669" />
+    <meta property="og:site_name" content="RxAssure UPFSDA Portal" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="RxAssure — UPFSDA Pharmacy Licence &amp; Stock Disclosure Portal" />
+    <meta
+      property="og:description"
+      content="Verify Uttar Pradesh pharmacy Drug Licences (Form 20/21), Registered UPPC Pharmacists, and weekly updated medicine availability."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script type="text/javascript">
+      // Restore SPA route redirected from public/404.html on GitHub Pages
+      (function (l) {
+        if (l.search[1] === '/') {
+          var decoded = l.search
+            .slice(1)
+            .split('&')
+            .map(function (s) {
+              return s.replace(/~and~/g, '&');
+            })
+            .join('?');
+          window.history.replaceState(
+            null,
+            null,
+            l.pathname.slice(0, -1) + decoded + l.hash
+          );
+        }
+      })(window.location);
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

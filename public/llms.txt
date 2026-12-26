@@ -1,0 +1,24 @@
+# RxAssure Public UPFSDA Transparency Portal (up.rxassure.store)
+
+> Public pharmacy licence verification and weekly medicine stock disclosure portal under Uttar Pradesh Food Safety and Drug Administration (UPFSDA) Circular FSDA/OC/2026-27/3208.
+
+## Portal Purpose
+- Every licensed pharmacy registered via RxAssure is published at `https://up.rxassure.store/{citySlug}/{storeSlug}`.
+- Pages disclose verified UPFSDA Drug Licences (Form 20 / Form 21), Registered Pharmacist credentials (UPPC Registration No. & photograph), storefront photograph, address, phone number, and weekly updated medicine availability.
+- Disclosure-only platform: medicines are NOT sold, ordered, or delivered online through this portal.
+
+## Compliance Data Rules
+- Retail Pharmacies (`storeType: "retail"`): Disclose Medicine Name, Brand / Manufacturer, Availability Status, and optional MRP. Price to Retailer (PTR) is never disclosed.
+- Hospital Pharmacies (`storeType: "hospital"`): Disclose Brand Name, Generic / Salt Name, Manufacturer, PTR (Price to Retailer), and PTC (Price to Consumer).
+
+## Semantic DOM Attributes for Agents (AXO)
+- `[data-entity="pharmacy-storefront"]`: Root pharmacy container (`data-store-id`, `data-store-type`, `data-circular`)
+- `[data-entity="store-identity"]`: Store name, address, phone, storefront image
+- `[data-entity="drug-license"]`: Form 20, Form 21, licence holder, validity date
+- `[data-entity="pharmacist"]`: Pharmacist name, UPPC registration number, portrait
+- `[data-entity="medicine-stock"]`: Searchable weekly inventory table (`data-stock-updated`, `data-medicine-brand`, `data-medicine-generic`, `data-medicine-availability`)
+- `[data-entity="legal-disclaimer"]`: UPFSDA Circular FSDA/OC/2026-27/3208 statutory notice
+
+## Sample Verified Storefronts
+- [Sharma Medical & Surgical Store (Retail, Sanjay Place, Agra)](https://up.rxassure.store/agra/sharma-medical-sanjay-place)
+- [Dayalbagh Multi-Specialty Hospital Pharmacy (Hospital, Dayalbagh, Agra)](https://up.rxassure.store/agra/dayalbagh-hospital-pharmacy)

@@ -1,0 +1,209 @@
+/* ==========================================================================
+   RxAssure UPFSDA Storefront — 6 Psychology-Backed Pharmacy Themes
+   Applied dynamically via [data-theme="<store.colorTheme>"] on root wrapper.
+   ========================================================================== */
+
+:root,
+[data-theme="sapphire-pharmacy"] {
+  --bg-page: #F8FAFC;
+  --bg-surface: #FFFFFF;
+  --bg-muted: #F1F5F9;
+  --primary: #0066FF;
+  --primary-hover: #0052CC;
+  --primary-soft: #EFF6FF;
+  --text-main: #0B1E59;
+  --text-body: #1E293B;
+  --text-muted: #475569;
+  --border: #DBEAFE;
+  --border-strong: #BFDBFE;
+  --hairline: #E2E8F0;
+  --hairline-strong: #CBD5E1;
+  --badge-bg: #EFF6FF;
+  --badge-text: #0B1E59;
+  --ink-on-primary: #FFFFFF;
+  --dark-band-bg: #0B1E59;
+  --dark-band-text: #FFFFFF;
+  --dark-band-muted: #CBD5E1;
+  --accent-pill: #E5C2F5;
+  --accent-pill-text: #0B1E59;
+  --pastel-1: #FDE68A;
+  --pastel-2: #A5F3FC;
+  --pastel-3: #FBCFE8;
+  --pastel-4: #BFDBFE;
+  --status-in-bg: #ECFDF5;
+  --status-in-text: #065F46;
+  --status-low-bg: #FFFBEB;
+  --status-low-text: #92400E;
+  --status-out-bg: #FEF2F2;
+  --status-out-text: #991B1B;
+}
+
+[data-theme="clinical-emerald"] {
+  --bg-page: #F8FAFC;
+  --bg-surface: #FFFFFF;
+  --bg-muted: #F1F5F9;
+  --primary: #059669;
+  --primary-hover: #047857;
+  --primary-soft: #ECFDF5;
+  --text-main: #064E3B;
+  --text-body: #1E293B;
+  --text-muted: #475569;
+  --border: #D1FAE5;
+  --border-strong: #A7F3D0;
+  --hairline: #E2E8F0;
+  --hairline-strong: #CBD5E1;
+  --badge-bg: #ECFDF5;
+  --badge-text: #064E3B;
+  --ink-on-primary: #FFFFFF;
+  --dark-band-bg: #064E3B;
+  --dark-band-text: #ECFDF5;
+  --dark-band-muted: #A7F3D0;
+  --accent-pill: #A7F3D0;
+  --accent-pill-text: #064E3B;
+  --pastel-1: #FDE68A;
+  --pastel-2: #A7F3D0;
+  --pastel-3: #FBCFE8;
+  --pastel-4: #BAE6FD;
+  --status-in-bg: #ECFDF5;
+  --status-in-text: #065F46;
+  --status-low-bg: #FFFBEB;
+  --status-low-text: #92400E;
+  --status-out-bg: #FEF2F2;
+  --status-out-text: #991B1B;
+}
+
+[data-theme="trust-navy"] {
+  --bg-page: #F8FAFC;
+  --bg-surface: #FFFFFF;
+  --bg-muted: #F1F5F9;
+  --primary: #1D4ED8;
+  --primary-hover: #1E40AF;
+  --primary-soft: #EFF6FF;
+  --text-main: #1E3A8A;
+  --text-body: #1E293B;
+  --text-muted: #475569;
+  --border: #DBEAFE;
+  --border-strong: #BFDBFE;
+  --hairline: #E2E8F0;
+  --hairline-strong: #CBD5E1;
+  --badge-bg: #EFF6FF;
+  --badge-text: #1E3A8A;
+  --ink-on-primary: #FFFFFF;
+  --dark-band-bg: #1E3A8A;
+  --dark-band-text: #EFF6FF;
+  --dark-band-muted: #BFDBFE;
+  --accent-pill: #DDD6FE;
+  --accent-pill-text: #1E3A8A;
+  --pastel-1: #FDE68A;
+  --pastel-2: #A5F3FC;
+  --pastel-3: #FBCFE8;
+  --pastel-4: #BFDBFE;
+  --status-in-bg: #ECFDF5;
+  --status-in-text: #065F46;
+  --status-low-bg: #FFFBEB;
+  --status-low-text: #92400E;
+  --status-out-bg: #FEF2F2;
+  --status-out-text: #991B1B;
+}
+
+[data-theme="sterile-teal"] {
+  --bg-page: #F8FAFC;
+  --bg-surface: #FFFFFF;
+  --bg-muted: #F1F5F9;
+  --primary: #0D9488;
+  --primary-hover: #0F766E;
+  --primary-soft: #F0FDFA;
+  --text-main: #134E4A;
+  --text-body: #1E293B;
+  --text-muted: #475569;
+  --border: #CCFBF1;
+  --border-strong: #99F6E4;
+  --hairline: #E2E8F0;
+  --hairline-strong: #CBD5E1;
+  --badge-bg: #F0FDFA;
+  --badge-text: #134E4A;
+  --ink-on-primary: #FFFFFF;
+  --dark-band-bg: #134E4A;
+  --dark-band-text: #F0FDFA;
+  --dark-band-muted: #99F6E4;
+  --accent-pill: #99F6E4;
+  --accent-pill-text: #134E4A;
+  --pastel-1: #FDE68A;
+  --pastel-2: #99F6E4;
+  --pastel-3: #FBCFE8;
+  --pastel-4: #BAE6FD;
+  --status-in-bg: #ECFDF5;
+  --status-in-text: #065F46;
+  --status-low-bg: #FFFBEB;
+  --status-low-text: #92400E;
+  --status-out-bg: #FEF2F2;
+  --status-out-text: #991B1B;
+}
+
+[data-theme="apothecary-indigo"] {
+  --bg-page: #F9FAFB;
+  --bg-surface: #FFFFFF;
+  --bg-muted: #F3F4F6;
+  --primary: #4338CA;
+  --primary-hover: #3730A3;
+  --primary-soft: #EEF2FF;
+  --text-main: #312E81;
+  --text-body: #1F2937;
+  --text-muted: #4B5563;
+  --border: #E0E7FF;
+  --border-strong: #C7D2FE;
+  --hairline: #E5E7EB;
+  --hairline-strong: #D1D5DB;
+  --badge-bg: #EEF2FF;
+  --badge-text: #312E81;
+  --ink-on-primary: #FFFFFF;
+  --dark-band-bg: #312E81;
+  --dark-band-text: #EEF2FF;
+  --dark-band-muted: #C7D2FE;
+  --accent-pill: #E9D5FF;
+  --accent-pill-text: #312E81;
+  --pastel-1: #FDE68A;
+  --pastel-2: #A5F3FC;
+  --pastel-3: #F5D0FE;
+  --pastel-4: #C7D2FE;
+  --status-in-bg: #ECFDF5;
+  --status-in-text: #065F46;
+  --status-low-bg: #FFFBEB;
+  --status-low-text: #92400E;
+  --status-out-bg: #FEF2F2;
+  --status-out-text: #991B1B;
+}
+
+[data-theme="warm-slate"] {
+  --bg-page: #F8FAFC;
+  --bg-surface: #FFFFFF;
+  --bg-muted: #F1F5F9;
+  --primary: #334155;
+  --primary-hover: #1E293B;
+  --primary-soft: #F1F5F9;
+  --text-main: #0F172A;
+  --text-body: #1E293B;
+  --text-muted: #475569;
+  --border: #E2E8F0;
+  --border-strong: #CBD5E1;
+  --hairline: #E2E8F0;
+  --hairline-strong: #CBD5E1;
+  --badge-bg: #F1F5F9;
+  --badge-text: #0F172A;
+  --ink-on-primary: #FFFFFF;
+  --dark-band-bg: #0F172A;
+  --dark-band-text: #F8FAFC;
+  --dark-band-muted: #CBD5E1;
+  --accent-pill: #E2E8F0;
+  --accent-pill-text: #0F172A;
+  --pastel-1: #FDE68A;
+  --pastel-2: #A5F3FC;
+  --pastel-3: #FBCFE8;
+  --pastel-4: #CBD5E1;
+  --status-in-bg: #ECFDF5;
+  --status-in-text: #065F46;
+  --status-low-bg: #FFFBEB;
+  --status-low-text: #92400E;
+  --status-out-bg: #FEF2F2;
+  --status-out-text: #991B1B;
+}
