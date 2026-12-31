@@ -36,6 +36,13 @@ jobs:
         env:
           VITE_API_BASE_URL: ${{ secrets.VITE_API_BASE_URL }}
           VITE_USE_MOCK_API: ${{ secrets.VITE_USE_MOCK_API }}
+          VITE_MSME_OWNER_NAME: ${{ secrets.VITE_MSME_OWNER_NAME }}
+          VITE_MSME_UDYAM_NO: ${{ secrets.VITE_MSME_UDYAM_NO }}
+          VITE_DPIIT_NUMBER: ${{ secrets.VITE_DPIIT_NUMBER }}
+          VITE_SUPPORT_EMAIL: ${{ secrets.VITE_SUPPORT_EMAIL }}
+          VITE_GRIEVANCE_EMAIL: ${{ secrets.VITE_GRIEVANCE_EMAIL }}
+          VITE_BING_VERIFICATION: ${{ secrets.VITE_BING_VERIFICATION }}
+          VITE_GOOGLE_VERIFICATION: ${{ secrets.VITE_GOOGLE_VERIFICATION }}
 
       - name: Verify GitHub Pages artifacts (CNAME & 404.html)
         run: |

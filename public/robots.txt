@@ -1,23 +1,39 @@
 User-agent: *
 Allow: /
 
-# Search & AI Answer Engines
+# Search Engines (Google, Bing, DuckDuckGo, Yahoo)
 User-agent: Googlebot
 Allow: /
 
 User-agent: Bingbot
 Allow: /
 
+User-agent: msnbot
+Allow: /
+
+User-agent: Slurp
+Allow: /
+
+# AI Answer & Generative Engines (AIO / GEO / AEO)
 User-agent: OAI-SearchBot
 Allow: /
 
 User-agent: GPTBot
 Allow: /
 
+User-agent: ChatGPT-User
+Allow: /
+
 User-agent: PerplexityBot
 Allow: /
 
 User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
 Allow: /
 
 Sitemap: https://up.rxassure.store/sitemap.xml

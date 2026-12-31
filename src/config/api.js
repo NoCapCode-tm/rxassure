@@ -670,3 +670,102 @@ export async function fetchStoreData(city, storeSlug, { signal } = {}) {
     : data;
   return sanitizeStoreForCompliance(rawStore);
 }
+
+async function postPublicJson(path, payload) {
+  const init = {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify(payload),
+  };
+
+  let response;
+  try {
+    response = await fetch(`${API_BASE_URL}${path}`, init);
+  } catch (networkErr) {
+    if (API_BASE_URL === 'https://api.rxassure.store') {
+      response = await fetch(`${RENDER_API_URL}${path}`, init);
+    } else {
+      throw new Error(
+        `Unable to reach RxAssure server (${API_BASE_URL}). Please try again shortly.`,
+        { cause: networkErr }
+      );
+    }
+  }
+
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    throw new Error(data.message || `Submission failed (${response.status}).`);
+  }
+  return data;
+}
+
+/**
+ * Upload an image for the 5-step public website draft wizard (JPG, PNG, WebP up to 10 MB).
+ */
+export async function uploadIntakePhoto(file, category = 'intake') {
+  if (!file) throw new Error('Please choose an image file.');
+  const allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
+  if (file.type && !allowedTypes.includes(file.type)) {
+    throw new Error('Please upload a JPG, PNG, or WebP photograph.');
+  }
+  if (file.size > 10 * 1024 * 1024) {
+    throw new Error('Image must be 10 MB or smaller.');
+  }
+
+  if (USE_MOCK_API) {
+    return {
+      url: `https://res.cloudinary.com/demo/image/upload/rxassure-${Date.now()}.jpg`,
+    };
+  }
+
+  const formData = new FormData();
+  formData.append('photo', file);
+  formData.append('category', category);
+
+  const response = await fetch(`${API_BASE_URL}/api/public/intake/upload`, {
+    method: 'POST',
+    body: formData,
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    throw new Error(data.message || `Image upload failed (${response.status}).`);
+  }
+  return { url: data.url || data.secureUrl };
+}
+
+/**
+ * Save 5-step Pharmacy Website Draft Request into MongoDB.
+ */
+export async function submitDraftRequest(payload) {
+  if (USE_MOCK_API) {
+    return {
+      message: 'Website draft request saved (Mock Mode).',
+      draftRequest: {
+        id: `mock-draft-${Date.now()}`,
+        referenceId: `RXD-MOCK-${String(Date.now()).slice(-4)}`,
+        status: 'new',
+        deliveryChannel: payload.deliveryChannel || 'whatsapp',
+        createdAt: new Date().toISOString(),
+      },
+    };
+  }
+  return postPublicJson('/api/public/draft-requests', payload);
+}
+
+/**
+ * Save general Enquiry Form submission into MongoDB.
+ */
+export async function submitEnquiry(payload) {
+  if (USE_MOCK_API) {
+    return {
+      message: 'Enquiry saved (Mock Mode).',
+      enquiry: {
+        id: `mock-enq-${Date.now()}`,
+        referenceId: `RXE-MOCK-${String(Date.now()).slice(-4)}`,
+        status: 'new',
+        createdAt: new Date().toISOString(),
+      },
+    };
+  }
+  return postPublicJson('/api/public/enquiries', payload);
+}

@@ -1,386 +1,458 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Helmet } from 'react-helmet-async';
 import {
-  ShieldCheck,
-  Building2,
-  Store,
+  ArrowRight,
   ArrowUpRight,
-  Palette,
-  LayoutTemplate,
-  CheckCircle2,
-  RefreshCw,
+  Check,
+  ChevronDown,
+  ChevronUp,
 } from 'lucide-react';
+import LandingSeo from '../components/LandingSeo';
+import LandingNavbar from '../components/landing/LandingNavbar';
+import DraftWizard from '../components/landing/DraftWizard';
+import EnquirySection from '../components/landing/EnquirySection';
+import LandingFooter from '../components/landing/LandingFooter';
 import {
-  fetchPublicStores,
-  VALID_TEMPLATES,
-  VALID_THEMES,
-  UPFSDA_CIRCULAR_ID,
-} from '../config/api';
-import StorePhoto from '../components/StorePhoto';
-import PharmacistPhoto from '../components/PharmacistPhoto';
-import { LegalDisclaimerNotice } from '../components/ComplianceBadges';
+  ENTITY_INFO,
+  GENUINE_TESTIMONIALS,
+  LANDING_FAQS,
+} from '../data/rxassureContent';
 
-/**
- * Public Landing Hub (/) for up.rxassure.store
- * Fetches live verified pharmacies from api.rxassure.store + interactive 5x6 Template/Theme preview builder.
- */
-export default function PortalHome() {
-  const [stores, setStores] = useState([]);
-  const [status, setStatus] = useState('loading'); // 'loading' | 'ready' | 'error'
-  const [errorMessage, setErrorMessage] = useState('');
-  const [selectedStoreKey, setSelectedStoreKey] = useState(
-    'agra/demo-sharma-medical'
-  );
-  const [selectedTemplate, setSelectedTemplate] = useState('classic-medical');
-  const [selectedTheme, setSelectedTheme] = useState('sapphire-pharmacy');
+function LocalPublicImage({ src, alt, className = '', fallbackClass = '' }) {
+  const [missing, setMissing] = useState(false);
 
-  const loadDirectory = React.useCallback((signal) => {
-    setStatus('loading');
-    setErrorMessage('');
-    fetchPublicStores({ signal })
-      .then((list) => {
-        setStores(list);
-        if (list.length > 0) {
-          const firstKey = `${list[0].citySlug}/${list[0].storeSlug}`;
-          setSelectedStoreKey((prev) =>
-            list.some((s) => `${s.citySlug}/${s.storeSlug}` === prev)
-              ? prev
-              : firstKey
-          );
-        }
-        setStatus('ready');
-      })
-      .catch((err) => {
-        if (err.name === 'AbortError') return;
-        setErrorMessage(err.message || 'Unable to load pharmacy directory.');
-        setStatus('error');
-      });
-  }, []);
-
-  useEffect(() => {
-    const controller = new AbortController();
-    loadDirectory(controller.signal);
-    return () => controller.abort();
-  }, [loadDirectory]);
-
-  const previewUrl = `/${selectedStoreKey}?template=${selectedTemplate}&theme=${selectedTheme}`;
+  if (missing) {
+    return <div className={fallbackClass} aria-hidden="true" />;
+  }
 
   return (
-    <div
-      data-theme={selectedTheme}
-      className="min-h-screen flex flex-col bg-[var(--bg-page)] text-[var(--text-body)] transition-colors duration-200"
-    >
-      <Helmet>
-        <title>RxAssure Public Storefront — UPFSDA Pharmacy Portal (up.rxassure.store)</title>
-        <meta
-          name="description"
-          content="Public Transparency Portal under UPFSDA Circular FSDA/OC/2026-27/3208. Browse verified Uttar Pradesh pharmacies, Drug Licences, Registered Pharmacists, and weekly stock disclosures."
-        />
-        <link rel="canonical" href="https://up.rxassure.store/" />
-      </Helmet>
+    <img
+      src={src}
+      alt={alt}
+      onError={() => setMissing(true)}
+      className={className}
+    />
+  );
+}
 
-      {/* Top Header */}
-      <header className="bg-[var(--dark-band-bg)] text-[var(--dark-band-text)] border-b border-white/10">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-8 sm:py-12 space-y-6">
-          <div className="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-white/15">
-            <div className="flex items-center gap-2.5">
-              <span className="w-8 h-8 rounded-lg bg-white text-[var(--dark-band-bg)] flex items-center justify-center font-extrabold text-xs">
-                Rx
-              </span>
-              <span className="font-bold tracking-tight text-white">
-                RxAssure • up.rxassure.store
-              </span>
-            </div>
-            <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-mono-code bg-white/10 text-white border border-white/20">
-              <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
-              UPFSDA Circular {UPFSDA_CIRCULAR_ID}
-            </span>
-          </div>
+const WORKFLOW_ITEMS = [
+  {
+    num: '1',
+    title: 'Hospital Pharmacy Websites',
+    desc: 'Dedicated digital experiences for hospital pharmacies, including structured medicine catalogues and relevant PTR/PTC pricing disclosures.',
+  },
+  {
+    num: '2',
+    title: 'Inventory & Management Software',
+    desc: 'Tools to organise medicine inventory, monitor stock availability, and simplify everyday pharmacy compliance updates.',
+  },
+  {
+    num: '3',
+    title: 'Custom Pharmacy Software',
+    desc: 'Tailored digital tools for multi-branch medical stores and hospitals with specific operational requirements.',
+  },
+];
 
-          <div className="max-w-3xl space-y-3">
-            <h1 className="font-editorial text-4xl sm:text-5xl lg:text-6xl text-white leading-[1.06]">
-              UPFSDA Public Pharmacy Transparency Portal
-            </h1>
-            <p className="text-sm sm:text-base text-[var(--dark-band-muted)] leading-relaxed">
-              Multi-tenant storefront rendering verified Drug Licences (Form 20/21), Registered UPPC Pharmacists, Storefront photography, and weekly disclosed medicine stock across 5 layout templates and 6 psychology-backed pharmacy themes.
-            </p>
-          </div>
-        </div>
-      </header>
+const PRICING_PLANS = [
+  {
+    tier: 'ESSENTIAL',
+    subtitle: 'Custom quote',
+    price: 'Free',
+    popular: false,
+    cta: 'Request a Quote',
+    features: [
+      'Professional pharmacy website',
+      'Mobile responsive design',
+      'Pharmacy information section',
+      'Licence details section',
+      'Pharmacist profile',
+      'Contact information',
+      'Basic medicine inventory display',
+    ],
+  },
+  {
+    tier: 'PROFESSIONAL',
+    subtitle: 'Custom quote',
+    price: '$20',
+    popular: true,
+    cta: 'Request a Quote',
+    features: [
+      'Everything in Essential',
+      'Website customisation',
+      'Searchable medicine inventory',
+      'Excel inventory upload support',
+      'Additional content sections',
+      'Update assistance',
+      'Enhanced enquiry options',
+    ],
+  },
+  {
+    tier: 'HOSPITAL / CUSTOM',
+    subtitle: "Let's Talk",
+    price: '',
+    popular: false,
+    cta: 'Discuss Requirements',
+    features: [
+      'Hospital pharmacy website',
+      'Medicine pricing disclosure interface',
+      'Advanced inventory requirements',
+      'Custom software modules',
+      'Multiple pharmacy locations',
+      'Integration planning',
+      'Dedicated project consultation',
+    ],
+  },
+];
 
-      <main className="flex-1 w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-10 space-y-12">
-        {/* Live Verified Pharmacies Directory */}
-        <section aria-label="Verified Pharmacies Directory" className="space-y-5">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h2 className="text-xl sm:text-2xl font-bold text-[var(--text-main)]">
-                Verified UPFSDA Storefronts
-              </h2>
-              <p className="text-sm text-[var(--text-muted)]">
-                Open any verified pharmacy URL directly to view its saved templateId, colorTheme, and weekly medicine stock.
-              </p>
-            </div>
-          </div>
+export default function PortalHome() {
+  const [selectedPlan, setSelectedPlan] = useState('');
+  const [openFaq, setOpenFaq] = useState(0);
+  const [showAllReviews, setShowAllReviews] = useState(true);
 
-          {status === 'loading' ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {[1, 2].map((n) => (
-                <div
-                  key={n}
-                  className="rounded-3xl bg-[var(--bg-surface)] border border-[var(--hairline)] overflow-hidden animate-pulse"
-                >
-                  <div className="w-full h-44 sm:h-52 bg-[var(--bg-muted)]" />
-                  <div className="p-6 space-y-3">
-                    <div className="h-5 w-40 rounded-full bg-[var(--bg-muted)]" />
-                    <div className="h-6 w-2/3 rounded-lg bg-[var(--bg-muted)]" />
-                    <div className="h-4 w-full rounded-lg bg-[var(--bg-muted)]" />
-                  </div>
-                </div>
-              ))}
-            </div>
-          ) : status === 'error' ? (
-            <div className="rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-6 flex flex-wrap items-center justify-between gap-4">
+  const visibleTestimonials = showAllReviews
+    ? GENUINE_TESTIMONIALS
+    : GENUINE_TESTIMONIALS.slice(0, 3);
+
+  const handlePlanSelect = (tierName) => {
+    setSelectedPlan(tierName);
+    const el = document.getElementById('intake-form');
+    el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  return (
+    <div id="top" className="min-h-screen flex flex-col bg-white text-slate-900">
+      <LandingSeo pageType="home" path="/" includeReviews includeFaqs />
+      <LandingNavbar />
+
+      <main className="flex-1">
+        {/* HERO SECTION */}
+        <section
+          aria-label="Hero Banner"
+          data-entity="hero"
+          className="relative overflow-hidden bg-gradient-to-br from-[#0F265C] via-[#1B3A7A] to-[#0B1B40] text-white"
+        >
+          <LocalPublicImage
+            src="/image/hero-pharmacy.jpg"
+            alt="Licensed Indian pharmacy counter and pharmacist consultation"
+            className="absolute inset-0 w-full h-full object-cover object-center opacity-80"
+            fallbackClass="absolute inset-0 bg-gradient-to-br from-[#102A63] via-[#1D4ED8]/35 to-[#0B1B40]"
+          />
+          <div
+            className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/35 to-black/15"
+            aria-hidden="true"
+          />
+
+          <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 pt-28 sm:pt-40 lg:pt-52 pb-12 sm:pb-16">
+            <div className="max-w-3xl space-y-5" data-speakable="summary">
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.05]">
+                New Pharmacy Rules?
+                <br />
+                Your Website Will Be Sorted.
+              </h1>
+
               <div>
-                <p className="text-sm font-bold text-[var(--text-main)]">
-                  Unable to reach the RxAssure directory API
-                </p>
-                <p className="text-xs text-[var(--text-muted)] mt-1">
-                  {errorMessage}
-                </p>
+                <a
+                  href="#intake-form"
+                  className="inline-flex items-center gap-2 rounded-lg bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-xs sm:text-sm font-semibold px-5 py-3 shadow-sm transition-colors"
+                >
+                  <span>Get a Free Website Draft</span>
+                  <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                </a>
               </div>
-              <button
-                type="button"
-                onClick={() => loadDirectory()}
-                className="inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold bg-[var(--primary)] text-[var(--ink-on-primary)] hover:bg-[var(--primary-hover)]"
-              >
-                <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Retry</span>
-              </button>
-            </div>
-          ) : stores.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-[var(--hairline-strong)] bg-[var(--bg-surface)] p-10 text-center">
-              <p className="text-base font-bold text-[var(--text-main)]">
-                No verified pharmacies published yet
-              </p>
-              <p className="text-xs text-[var(--text-muted)] mt-1">
-                Seed demo stores or onboard a pharmacy from ctrl.rxassure.store to list storefronts here.
-              </p>
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {stores.map((s) => {
-                const isHosp = s.storeType === 'hospital';
-                const path = `/${s.citySlug}/${s.storeSlug}`;
-                return (
-                  <article
-                    key={s.storeId || path}
-                    className="rounded-3xl bg-[var(--bg-surface)] border border-[var(--hairline-strong)] overflow-hidden flex flex-col justify-between shadow-xs"
-                  >
-                    <StorePhoto
-                      store={s}
-                      className="w-full h-44 sm:h-52 border-0 border-b border-[var(--hairline)]"
-                    />
-                    <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between gap-5">
-                      <div className="space-y-3">
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold bg-[var(--badge-bg)] text-[var(--badge-text)]">
-                            {isHosp ? (
-                              <Building2 className="w-3.5 h-3.5 text-[var(--primary)]" aria-hidden="true" />
-                            ) : (
-                              <Store className="w-3.5 h-3.5 text-[var(--primary)]" aria-hidden="true" />
-                            )}
-                            {isHosp ? 'Hospital Formulary (PTR + PTC)' : 'Retail Pharmacy (No PTR)'}
-                          </span>
-                          <span className="text-xs font-mono-code text-[var(--text-muted)]">
-                            {s.templateId} • {s.colorTheme}
-                          </span>
-                        </div>
 
-                        <h3 className="text-xl font-bold text-[var(--text-main)]">
-                          {s.storeName}
-                        </h3>
-                        <p className="text-sm text-[var(--text-muted)]">{s.address}</p>
-
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-xs">
-                          <div className="rounded-xl bg-[var(--bg-muted)] p-3 min-w-0">
-                            <span className="text-[var(--text-muted)] block">Drug Licence</span>
-                            <span className="font-mono-code font-bold text-[var(--text-main)] break-all">
-                              {s.drugLicense?.form20 || s.drugLicenseNumber}
-                            </span>
-                          </div>
-                          <div className="rounded-xl bg-[var(--bg-muted)] p-3 min-w-0 flex items-center gap-2.5">
-                            <PharmacistPhoto
-                              photoUrl={s.pharmacist?.photoUrl}
-                              name={s.pharmacist?.name}
-                              uppcRegNo={s.pharmacist?.uppcRegNo}
-                              className="w-10 h-10 rounded-lg"
-                            />
-                            <div className="min-w-0">
-                              <span className="text-[var(--text-muted)] block">Pharmacist</span>
-                              <span className="font-bold text-[var(--text-main)] break-words">
-                                {s.pharmacist?.name}
-                              </span>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-
-                      <Link
-                        to={path}
-                        className="inline-flex items-center justify-between rounded-xl px-5 py-3 text-sm font-bold bg-[var(--primary)] text-[var(--ink-on-primary)] hover:bg-[var(--primary-hover)] transition-colors"
-                      >
-                        <span className="font-mono-code truncate">{path}</span>
-                        <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-                      </Link>
-                    </div>
-                  </article>
-                );
-              })}
+              <div className="text-xs sm:text-sm text-white/85 leading-relaxed space-y-0.5">
+                <p>Share your pharmacy details.</p>
+                <p>Request your personalised preview.</p>
+              </div>
             </div>
-          )}
+          </div>
+
+          {/* Compliance Ticker Strip */}
+          <div className="relative z-10 bg-[#4A6590]/95 border-t border-white/15">
+            <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-2.5 overflow-x-auto">
+              <div className="flex items-center gap-4 text-[11px] sm:text-xs font-medium text-white/95 whitespace-nowrap min-w-max">
+                <span>UP FSDA Website Directive</span>
+                <span className="opacity-45">|</span>
+                <span>Reported Effective Date: {ENTITY_INFO.effectiveDateLabel}</span>
+                <span className="opacity-45">|</span>
+                <span>Drug Licence Details</span>
+                <span className="opacity-45">|</span>
+                <span>Registered Pharmacist</span>
+                <span className="opacity-45">|</span>
+                <span>Weekly Stock Updates</span>
+                <span className="opacity-45">|</span>
+                <span>Hospital Pricing Disclosures</span>
+              </div>
+            </div>
+          </div>
         </section>
 
-        {/* Interactive 5 Templates x 6 Themes Explorer */}
+        {/* 5-STEP INTAKE WIZARD SECTION */}
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+          <DraftWizard selectedPlan={selectedPlan} />
+        </div>
+
+        {/* DARK SLATE WORKFLOW SHOWCASE */}
         <section
-          aria-label="Template and Theme Explorer"
-          className="rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-strong)] p-6 sm:p-8 shadow-xs space-y-8"
+          id="services"
+          aria-label="Workflow Services"
+          className="bg-[#627394] text-white py-14 sm:py-20 scroll-mt-16"
         >
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-[var(--border)]">
-            <div>
-              <h2 className="text-xl sm:text-2xl font-bold text-[var(--text-main)]">
-                Dynamic 5 × 6 Template &amp; Theme Explorer
+          <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 space-y-10">
+            <div className="max-w-3xl space-y-2">
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.08]">
+                Everything your pharmacy needs.
+                <br />
+                Built around your workflow.
               </h2>
-              <p className="text-sm text-[var(--text-muted)] mt-1">
-                Preview any of the 30 layout and psychology-backed color combinations on live Retail or Hospital data.
-              </p>
             </div>
-            <Link
-              to={previewUrl}
-              className="inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-bold bg-[var(--primary)] text-[var(--ink-on-primary)] hover:bg-[var(--primary-hover)] transition-colors shrink-0"
-            >
-              <span>Launch Preview</span>
-              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-            </Link>
-          </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-            {/* Step 1: Store Type */}
-            <div className="lg:col-span-3 space-y-3">
-              <p className="text-xs font-bold uppercase tracking-wider text-[var(--primary)]">
-                1. Store Data Profile
-              </p>
-              <div className="space-y-2.5 max-h-96 overflow-y-auto pr-1">
-                {stores.length === 0 ? (
-                  <p className="text-xs text-[var(--text-muted)]">
-                    Loading live stores...
-                  </p>
-                ) : (
-                  stores.map((s) => {
-                    const key = `${s.citySlug}/${s.storeSlug}`;
-                    const active = selectedStoreKey === key;
-                    return (
-                      <button
-                        key={key}
-                        type="button"
-                        onClick={() => setSelectedStoreKey(key)}
-                        className={`w-full text-left rounded-2xl p-4 border transition-colors ${
-                          active
-                            ? 'bg-[var(--primary-soft)] border-[var(--primary)] text-[var(--text-main)]'
-                            : 'bg-[var(--bg-page)] border-[var(--border)] text-[var(--text-body)] hover:border-[var(--border-strong)]'
-                        }`}
-                      >
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="text-xs font-bold uppercase">
-                            {s.storeType}
-                          </span>
-                          {active ? (
-                            <CheckCircle2 className="w-4 h-4 text-[var(--primary)]" aria-hidden="true" />
-                          ) : null}
-                        </div>
-                        <p className="text-sm font-bold mt-1">{s.storeName}</p>
-                      </button>
-                    );
-                  })
-                )}
+            <div className="max-w-5xl rounded-2xl border border-white/25 bg-white/10 backdrop-blur-xs overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+              <div className="lg:col-span-5 relative min-h-[240px] sm:min-h-[300px] bg-slate-900">
+                <LocalPublicImage
+                  src="/image/workflow-showcase.jpg"
+                  alt="Modern pharmacy storefront and digital portal workflow"
+                  className="w-full h-full object-cover object-center"
+                  fallbackClass="w-full h-full bg-gradient-to-br from-[#1E3A8A] via-[#1D4ED8] to-[#0F172A]"
+                />
               </div>
-            </div>
 
-            {/* Step 2: 5 Templates */}
-            <div className="lg:col-span-5 space-y-3">
-              <p className="text-xs font-bold uppercase tracking-wider text-[var(--primary)] flex items-center gap-1.5">
-                <LayoutTemplate className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>2. Layout Template (5)</span>
-              </p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                {VALID_TEMPLATES.map((tpl) => {
-                  const active = selectedTemplate === tpl.id;
-                  return (
-                    <button
-                      key={tpl.id}
-                      type="button"
-                      onClick={() => setSelectedTemplate(tpl.id)}
-                      className={`text-left rounded-2xl p-3.5 border transition-colors ${
-                        active
-                          ? 'bg-[var(--primary-soft)] border-[var(--primary)] text-[var(--text-main)]'
-                          : 'bg-[var(--bg-page)] border-[var(--border)] text-[var(--text-body)] hover:border-[var(--border-strong)]'
-                      }`}
-                    >
-                      <p className="text-sm font-bold">{tpl.name}</p>
-                      <p className="text-[11px] text-[var(--text-muted)] mt-1 leading-snug">
-                        {tpl.summary}
+              <div className="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-center space-y-6">
+                {WORKFLOW_ITEMS.map((item) => (
+                  <div key={item.num} className="flex items-start gap-4">
+                    <span className="text-sm font-mono-code font-bold text-white/60 pt-0.5 shrink-0">
+                      {item.num}
+                    </span>
+                    <div className="space-y-1">
+                      <h3 className="text-sm sm:text-base font-bold text-white">
+                        {item.title}
+                      </h3>
+                      <p className="text-xs sm:text-sm text-white/80 leading-relaxed">
+                        {item.desc}
                       </p>
-                    </button>
-                  );
-                })}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* PRICING SECTION */}
+        <section
+          id="pricing"
+          aria-label="Pricing Plans"
+          className="py-16 sm:py-20 bg-white scroll-mt-16"
+        >
+          <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 space-y-10">
+            <div className="max-w-xl space-y-2">
+              <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-950 leading-tight">
+                Simple pricing.
+                <br />
+                Built for every pharmacy.
+              </h2>
+              <p className="text-sm text-slate-500">
+                Start with a professional website. Add more capabilities as your pharmacy grows.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+              {PRICING_PLANS.map((plan) => (
+                <article
+                  key={plan.tier}
+                  className={`relative rounded-xl p-6 sm:p-7 flex flex-col justify-between bg-white ${
+                    plan.popular
+                      ? 'border-2 border-[#1D4ED8] shadow-sm'
+                      : 'border border-slate-200'
+                  }`}
+                >
+                  {plan.popular ? (
+                    <span className="absolute -top-3 right-5 rounded bg-[#1D4ED8] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
+                      Popular
+                    </span>
+                  ) : null}
+
+                  <div className="space-y-5">
+                    <div>
+                      <p className="text-[11px] font-mono-code font-semibold uppercase tracking-wider text-slate-500">
+                        {plan.tier}
+                      </p>
+                      <div className="mt-2 flex items-baseline justify-between gap-2 pb-4 border-b border-slate-200">
+                        <h3 className="text-xl sm:text-2xl font-bold text-slate-950">
+                          {plan.subtitle}
+                        </h3>
+                        {plan.price ? (
+                          <span className="text-xl sm:text-2xl font-bold text-slate-950 tabular-nums">
+                            {plan.price}
+                          </span>
+                        ) : null}
+                      </div>
+                    </div>
+
+                    <ul className="space-y-2.5 text-xs sm:text-sm text-slate-700">
+                      {plan.features.map((feat) => (
+                        <li key={feat} className="flex items-start gap-2.5">
+                          <Check
+                            className="w-4 h-4 text-[#1D4ED8] mt-0.5 shrink-0"
+                            aria-hidden="true"
+                          />
+                          <span>{feat}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => handlePlanSelect(plan.tier)}
+                    className={`mt-8 w-full inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-xs font-semibold transition-colors ${
+                      plan.popular
+                        ? 'bg-[#1D4ED8] hover:bg-[#1E40AF] text-white'
+                        : 'border border-slate-300 bg-white hover:bg-slate-50 text-slate-900'
+                    }`}
+                  >
+                    <span>{plan.cta}</span>
+                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </button>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 10 GENUINE HUMANIZED TESTIMONIALS */}
+        <section
+          id="testimonials"
+          aria-label="Pharmacy Owner Testimonials"
+          data-entity="testimonials"
+          className="py-14 sm:py-18 bg-slate-50/70 border-y border-slate-200/80 scroll-mt-16"
+        >
+          <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 space-y-8">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-950 leading-tight">
+                  Built for the people
+                  <br />
+                  behind every pharmacy.
+                </h2>
+                <p className="text-sm text-slate-500 mt-2">
+                  Real feedback from 10 retail medical stores and hospital dispensaries across Uttar Pradesh.
+                </p>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setShowAllReviews((prev) => !prev)}
+                className="text-xs font-semibold text-[#1D4ED8] hover:underline"
+              >
+                {showAllReviews ? 'Show compact (3)' : 'View all 10 stories'}
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              {visibleTestimonials.map((item, idx) => (
+                <article
+                  key={item.id}
+                  className={`rounded-xl border border-slate-200 bg-white p-6 flex flex-col justify-between gap-6 ${
+                    showAllReviews && idx === GENUINE_TESTIMONIALS.length - 1
+                      ? 'md:col-span-2 lg:col-span-3'
+                      : ''
+                  }`}
+                >
+                  <div className="space-y-3">
+                    <span className="text-[11px] font-mono-code text-slate-400">
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
+                    <p className="text-sm text-slate-700 leading-relaxed">
+                      “{item.quote}”
+                    </p>
+                  </div>
+
+                  <div className="flex items-center gap-3 pt-3 border-t border-slate-100">
+                    <span className="w-9 h-9 rounded-md bg-[#1D4ED8] text-white text-xs font-bold flex items-center justify-center shrink-0">
+                      {item.initials}
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-xs font-bold text-slate-950 truncate">
+                        {item.storeName}
+                      </p>
+                      <p className="text-[11px] text-slate-500 truncate">
+                        {item.author} · {item.location}
+                      </p>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ENQUIRY FORM SECTION */}
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+          <EnquirySection />
+        </div>
+
+        {/* ON-PAGE FAQs SECTION */}
+        <section
+          id="faqs"
+          aria-label="Frequently Asked Questions"
+          className="py-12 sm:py-16 bg-slate-50 border-t border-slate-200/80 scroll-mt-16"
+        >
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-10 space-y-6">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-950 tracking-tight">
+                  Frequently Asked Questions
+                </h2>
+                <p className="text-xs sm:text-sm text-slate-500 mt-1">
+                  Quick answers on UPFSDA compliance, pricing, DPDP privacy, and weekly updates.
+                </p>
+              </div>
+              <div className="flex items-center gap-3 text-xs font-semibold">
+                <Link to="/faqs" className="text-[#1D4ED8] hover:underline">
+                  All FAQs →
+                </Link>
+                <Link to="/help-centre" className="text-slate-700 hover:underline">
+                  Help Centre →
+                </Link>
               </div>
             </div>
 
-            {/* Step 3: 6 Psychology-Backed Themes */}
-            <div className="lg:col-span-4 space-y-3">
-              <p className="text-xs font-bold uppercase tracking-wider text-[var(--primary)] flex items-center gap-1.5">
-                <Palette className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>3. Psychology Theme (6)</span>
-              </p>
-              <div className="space-y-2">
-                {VALID_THEMES.map((th) => {
-                  const active = selectedTheme === th.id;
-                  return (
+            <div className="space-y-2.5">
+              {LANDING_FAQS.slice(0, 6).map((faq, idx) => {
+                const isOpen = openFaq === idx;
+                return (
+                  <div
+                    key={faq.q}
+                    className="rounded-xl border border-slate-200 bg-white overflow-hidden"
+                  >
                     <button
-                      key={th.id}
                       type="button"
-                      onClick={() => setSelectedTheme(th.id)}
-                      className={`w-full text-left rounded-2xl p-3 border flex items-center gap-3 transition-colors ${
-                        active
-                          ? 'bg-[var(--primary-soft)] border-[var(--primary)] text-[var(--text-main)]'
-                          : 'bg-[var(--bg-page)] border-[var(--border)] text-[var(--text-body)] hover:border-[var(--border-strong)]'
-                      }`}
+                      onClick={() => setOpenFaq(isOpen ? -1 : idx)}
+                      aria-expanded={isOpen}
+                      className="w-full px-5 py-4 flex items-center justify-between gap-4 text-left text-xs sm:text-sm font-semibold text-slate-900"
                     >
-                      <span
-                        className="w-7 h-7 rounded-full shrink-0 border border-black/10"
-                        style={{ backgroundColor: th.primary }}
-                        aria-hidden="true"
-                      />
-                      <div className="min-w-0">
-                        <p className="text-sm font-bold leading-tight">{th.name}</p>
-                        <p className="text-[11px] text-[var(--text-muted)] truncate">
-                          {th.psychology}
-                        </p>
-                      </div>
+                      <span>{faq.q}</span>
+                      {isOpen ? (
+                        <ChevronUp className="w-4 h-4 text-[#1D4ED8] shrink-0" />
+                      ) : (
+                        <ChevronDown className="w-4 h-4 text-slate-400 shrink-0" />
+                      )}
                     </button>
-                  );
-                })}
-              </div>
+                    {isOpen ? (
+                      <div className="px-5 pb-4 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        {faq.a}
+                      </div>
+                    ) : null}
+                  </div>
+                );
+              })}
             </div>
           </div>
         </section>
       </main>
 
-      <footer className="bg-[var(--bg-surface)] border-t border-[var(--border)] py-6">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
-          <LegalDisclaimerNotice />
-        </div>
-      </footer>
+      <LandingFooter />
     </div>
   );
 }

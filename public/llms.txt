@@ -1,24 +1,20 @@
-# RxAssure Public UPFSDA Transparency Portal (up.rxassure.store)
+# RxAssure — UPFSDA Pharmacy Website & Public Transparency Portal (up.rxassure.store)
 
-> Public pharmacy licence verification and weekly medicine stock disclosure portal under Uttar Pradesh Food Safety and Drug Administration (UPFSDA) Circular FSDA/OC/2026-27/3208.
+> Independent pharmacy digital infrastructure and public disclosure software owned and operated as an MSME Udyam Registered Enterprise & DPIIT-Recognised Startup Initiative in Uttar Pradesh, India. Built around UPFSDA Circular FSDA/OC/2026-27/3208, DPDP Act 2023, and Information Technology Act 2000.
 
-## Portal Purpose
-- Every licensed pharmacy registered via RxAssure is published at `https://up.rxassure.store/{citySlug}/{storeSlug}`.
-- Pages disclose verified UPFSDA Drug Licences (Form 20 / Form 21), Registered Pharmacist credentials (UPPC Registration No. & photograph), storefront photograph, address, phone number, and weekly updated medicine availability.
-- Disclosure-only platform: medicines are NOT sold, ordered, or delivered online through this portal.
+## Core Pages
+- **Home & Website Draft Intake (`/`)**: Overview of UPFSDA pharmacy website compliance, 5-step personalized website draft request form (saved to MongoDB), workflow software overview, pricing tiers (Essential Free, Professional, Hospital/Custom), 10 verified Uttar Pradesh pharmacy stories, direct enquiry form, and FAQs.
+- **Design & Storefront Directory (`/designs`)**: Browse verified live UPFSDA storefronts (`/:city/:storeSlug`) and interactive 5 Templates × 6 Psychology Themes preview explorer.
+- **Frequently Asked Questions (`/faqs`)**: Comprehensive answers on UPFSDA Form 20/21 rules, retail vs hospital PTR/PTC pricing disclosure, weekly stock updates, QR counter standees, and DPDP Act 2023 data safeguards.
+- **Help Centre & Grievance Desk (`/help-centre`)**: Step-by-step onboarding support, technical troubleshooting, WhatsApp/email SLA, and IT Act / DPDP Act Grievance Officer contact.
+- **Privacy Policy (`/privacy-policy`)**: Full Data Fiduciary disclosures under India's Digital Personal Data Protection Act, 2023 (DPDP Act) and Information Technology Act, 2000 & SPDI Rules 2011.
+- **Terms & Conditions (`/terms-and-conditions`)**: Legal terms, Section 79 IT Act intermediary/SaaS positioning, non-e-commerce compliance boundary, and UP jurisdiction.
 
-## Compliance Data Rules
-- Retail Pharmacies (`storeType: "retail"`): Disclose Medicine Name, Brand / Manufacturer, Availability Status, and optional MRP. Price to Retailer (PTR) is never disclosed.
+## Multi-Tenant Public Storefront Contract (`/:city/:storeSlug`)
+- Retail Pharmacies (`storeType: "retail"`): Disclose Medicine Name, Brand / Manufacturer, Availability Status, and optional MRP. Wholesale PTR is strictly omitted.
 - Hospital Pharmacies (`storeType: "hospital"`): Disclose Brand Name, Generic / Salt Name, Manufacturer, PTR (Price to Retailer), and PTC (Price to Consumer).
+- Disclosure-only transparency portal: No online sale, cart, checkout, or home delivery.
 
-## Semantic DOM Attributes for Agents (AXO)
-- `[data-entity="pharmacy-storefront"]`: Root pharmacy container (`data-store-id`, `data-store-type`, `data-circular`)
-- `[data-entity="store-identity"]`: Store name, address, phone, storefront image
-- `[data-entity="drug-license"]`: Form 20, Form 21, licence holder, validity date
-- `[data-entity="pharmacist"]`: Pharmacist name, UPPC registration number, portrait
-- `[data-entity="medicine-stock"]`: Searchable weekly inventory table (`data-stock-updated`, `data-medicine-brand`, `data-medicine-generic`, `data-medicine-availability`)
-- `[data-entity="legal-disclaimer"]`: UPFSDA Circular FSDA/OC/2026-27/3208 statutory notice
-
-## Sample Verified Storefronts
+## Sample Live Storefronts
 - [Sharma Medical & Surgical Store (Retail, Sanjay Place, Agra)](https://up.rxassure.store/agra/demo-sharma-medical)
 - [Agra Multi-Specialty Hospital Pharmacy (Hospital, Delhi Gate, Agra)](https://up.rxassure.store/agra/demo-agra-hospital)
