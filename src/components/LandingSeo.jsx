@@ -31,7 +31,7 @@ export default function LandingSeo({
     keywords ||
     'UPFSDA pharmacy website, FSDA/OC/2026-27/3208 website, medical store compliance website Uttar Pradesh, retail pharmacy stock disclosure portal, hospital pharmacy PTR PTC website, pharmacy QR code standee, UPPC pharmacist disclosure, RxAssure';
 
-  const ogImage = `${ORIGIN}/image/og-rxassure.jpg`;
+  const ogImage = `${ORIGIN}/image/hero-pharmacy.png`;
 
   const graph = [
     {

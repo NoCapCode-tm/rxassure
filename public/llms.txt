@@ -15,6 +15,5 @@
 - Hospital Pharmacies (`storeType: "hospital"`): Disclose Brand Name, Generic / Salt Name, Manufacturer, PTR (Price to Retailer), and PTC (Price to Consumer).
 - Disclosure-only transparency portal: No online sale, cart, checkout, or home delivery.
 
-## Sample Live Storefronts
-- [Sharma Medical & Surgical Store (Retail, Sanjay Place, Agra)](https://up.rxassure.store/agra/demo-sharma-medical)
-- [Agra Multi-Specialty Hospital Pharmacy (Hospital, Delhi Gate, Agra)](https://up.rxassure.store/agra/demo-agra-hospital)
+## Live Directory
+- Browse all live verified UPFSDA pharmacy and hospital storefronts plus interactive design previews at [RxAssure Designs & Directory](https://up.rxassure.store/designs).

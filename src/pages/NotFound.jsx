@@ -67,13 +67,13 @@ export default function NotFound({ city, storeSlug }) {
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold bg-[var(--primary)] text-[var(--ink-on-primary)] hover:bg-[var(--primary-hover)] transition-colors"
             >
               <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-              <span>Portal Directory</span>
+              <span>RxAssure Home</span>
             </Link>
             <Link
-              to="/agra/demo-sharma-medical"
+              to="/designs"
               className="w-full sm:w-auto inline-flex items-center justify-center rounded-xl px-5 py-2.5 text-sm font-semibold border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-main)] hover:bg-[var(--primary-soft)] transition-colors"
             >
-              View Sample Store
+              Explore Designs &amp; Pharmacies
             </Link>
           </div>
         </div>

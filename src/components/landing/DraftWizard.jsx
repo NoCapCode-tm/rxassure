@@ -265,6 +265,10 @@ export default function DraftWizard({ selectedPlan = '', prefilledTemplate = '',
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (step < 5) {
+      handleNext();
+      return;
+    }
     setError('');
 
     if (!form.consentAccepted) {
@@ -743,6 +747,7 @@ export default function DraftWizard({ selectedPlan = '', prefilledTemplate = '',
 
                 {step < 5 ? (
                   <button
+                    key="btn-continue"
                     type="button"
                     onClick={handleNext}
                     className="inline-flex items-center gap-2 rounded-lg bg-[#1D4ED8] hover:bg-[#1E40AF] text-white px-5 py-2.5 text-xs font-semibold transition-colors"
@@ -752,6 +757,7 @@ export default function DraftWizard({ selectedPlan = '', prefilledTemplate = '',
                   </button>
                 ) : (
                   <button
+                    key="btn-submit"
                     type="submit"
                     disabled={submitting}
                     className="inline-flex items-center gap-2 rounded-lg bg-[#1D4ED8] hover:bg-[#1E40AF] disabled:opacity-65 text-white px-5 py-2.5 text-xs font-semibold transition-colors"

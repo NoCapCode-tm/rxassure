@@ -132,7 +132,7 @@ export default function PortalHome() {
           className="relative overflow-hidden bg-gradient-to-br from-[#0F265C] via-[#1B3A7A] to-[#0B1B40] text-white"
         >
           <LocalPublicImage
-            src="/image/hero-pharmacy.jpg"
+            src="/image/hero-pharmacy.png"
             alt="Licensed Indian pharmacy counter and pharmacist consultation"
             className="absolute inset-0 w-full h-full object-cover object-center opacity-80"
             fallbackClass="absolute inset-0 bg-gradient-to-br from-[#102A63] via-[#1D4ED8]/35 to-[#0B1B40]"
@@ -210,7 +210,7 @@ export default function PortalHome() {
             <div className="max-w-5xl rounded-2xl border border-white/25 bg-white/10 backdrop-blur-xs overflow-hidden grid grid-cols-1 lg:grid-cols-12">
               <div className="lg:col-span-5 relative min-h-[240px] sm:min-h-[300px] bg-slate-900">
                 <LocalPublicImage
-                  src="/image/workflow-showcase.jpg"
+                  src="/image/workflow-showcase.png"
                   alt="Modern pharmacy storefront and digital portal workflow"
                   className="w-full h-full object-cover object-center"
                   fallbackClass="w-full h-full bg-gradient-to-br from-[#1E3A8A] via-[#1D4ED8] to-[#0F172A]"
