@@ -23,9 +23,12 @@ export default function LandingNavbar() {
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 h-16 flex items-center justify-between gap-4">
         <Link
           to="/"
-          className="text-lg sm:text-xl font-extrabold tracking-tight text-slate-950 shrink-0"
+          aria-label="RxAssure Home"
+          className="text-lg sm:text-xl font-extrabold tracking-tight shrink-0"
         >
-          RxAssure<span className="text-[#1D4ED8]">.</span>
+          <span className="text-[#2454D3]">Rx</span>
+          <span className="text-[#111111]">Assure</span>
+          <span className="text-[#2454D3]">.</span>
         </Link>
 
         <nav

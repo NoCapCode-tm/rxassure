@@ -12,9 +12,15 @@ export default function LandingFooter() {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 text-xs sm:text-sm">
           {/* Brand + MSME / DPIIT Ownership Disclosure */}
           <div className="md:col-span-5 space-y-3">
-            <p className="text-xl font-extrabold tracking-tight text-white">
-              {ENTITY_INFO.brandName}
-            </p>
+            <Link
+              to="/"
+              aria-label="RxAssure Home"
+              className="inline-flex items-center rounded-lg bg-white px-3 py-1 text-xl font-extrabold tracking-tight shadow-xs"
+            >
+              <span className="text-[#2454D3]">Rx</span>
+              <span className="text-[#111111]">Assure</span>
+              <span className="text-[#2454D3]">.</span>
+            </Link>
             <p className="text-white/85 max-w-sm leading-relaxed text-xs">
               Digital experiences, UPFSDA compliance portals, and inventory software built for modern pharmacies and hospital dispensaries across India.
             </p>

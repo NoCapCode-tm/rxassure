@@ -31,7 +31,7 @@ export default function LandingSeo({
     keywords ||
     'UPFSDA pharmacy website, FSDA/OC/2026-27/3208 website, medical store compliance website Uttar Pradesh, retail pharmacy stock disclosure portal, hospital pharmacy PTR PTC website, pharmacy QR code standee, UPPC pharmacist disclosure, RxAssure';
 
-  const ogImage = `${ORIGIN}/image/hero-pharmacy.png`;
+  const ogImage = `${ORIGIN}/image/og-rxassure.png`;
 
   const graph = [
     {
@@ -212,12 +212,22 @@ export default function LandingSeo({
       <meta property="og:description" content={metaDescription} />
       <meta property="og:url" content={canonicalUrl} />
       <meta property="og:image" content={ogImage} />
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+      <meta
+        property="og:image:alt"
+        content="RxAssure — UPFSDA Pharmacy Website & Weekly Stock Transparency Portal"
+      />
 
       {/* Twitter / X Summary Card */}
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={fullTitle} />
       <meta name="twitter:description" content={metaDescription} />
       <meta name="twitter:image" content={ogImage} />
+      <meta
+        name="twitter:image:alt"
+        content="RxAssure — UPFSDA Pharmacy Website & Weekly Stock Transparency Portal"
+      />
 
       {/* Unified @graph JSON-LD for SEO + GEO + AEO + AIO */}
       <script type="application/ld+json">{JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })}</script>
